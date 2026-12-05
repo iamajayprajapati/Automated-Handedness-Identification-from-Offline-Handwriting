@@ -1,0 +1,5 @@
+feature_set,model,oof_auc,acc@0.5,left_rec@0.5,right_rec@0.5,best_t,acc@best_t,macro_f1@best_t,left_prec@best_t,left_rec@best_t,right_prec@best_t,right_rec@best_t
+CNN ResNet18 512D,Logistic Regression,0.7561,0.6996,0.5685,0.8308,0.67,0.7024,0.7002,0.7437,0.6175,0.673,0.7872
+CNN ResNet18 512D,SVM (RBF),0.8155,0.7275,0.564,0.8911,0.68,0.7452,0.7434,0.7949,0.6611,0.7099,0.8294
+CNN ResNet18 512D,Random Forest,0.7887,0.7015,0.476,0.927,0.61,0.7164,0.7162,0.7302,0.6865,0.7042,0.7464
+CNN ResNet18 512D,XGBoost,0.7961,0.7139,0.5163,0.9115,0.78,0.7273,0.7264,0.7564,0.6706,0.7042,0.784

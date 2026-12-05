@@ -1,0 +1,5 @@
+feature_set,model,oof_auc,acc@0.5,left_rec@0.5,right_rec@0.5,best_t,acc@best_t,macro_f1@best_t,left_prec@best_t,left_rec@best_t,right_prec@best_t,right_rec@best_t
+Handcrafted 397D,Logistic Regression,0.7529,0.6819,0.5472,0.8167,0.77,0.6894,0.6885,0.7129,0.6343,0.6706,0.7446
+Handcrafted 397D,SVM (RBF),0.8097,0.7076,0.4669,0.9483,0.85,0.7296,0.726,0.7976,0.6152,0.6869,0.8439
+Handcrafted 397D,Random Forest,0.7833,0.716,0.4642,0.9678,0.58,0.7198,0.7101,0.8468,0.5368,0.6609,0.9029
+Handcrafted 397D,XGBoost,0.8064,0.7214,0.495,0.9478,0.8,0.7244,0.7203,0.7956,0.6039,0.6808,0.8448

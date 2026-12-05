@@ -1,0 +1,9 @@
+split,model,left_prec,left_rec,left_f1,right_prec,right_rec,right_f1
+val,Voting (Hard),1.0,0.0571,0.1081,0.5147,1.0,0.6796
+test,Voting (Hard),0.0,0.0,0.0,0.4902,0.9615,0.6494
+val,Voting (Soft),1.0,0.0571,0.1081,0.5147,1.0,0.6796
+test,Voting (Soft),0.0,0.0,0.0,0.4902,0.9615,0.6494
+val,Stacking (LogReg),0.9167,0.3143,0.4681,0.5862,0.9714,0.7312
+test,Stacking (LogReg),0.0,0.0,0.0,0.48,0.9231,0.6316
+val,Stacking (RandomForest),0.8333,0.2857,0.4255,0.569,0.9429,0.7097
+test,Stacking (RandomForest),0.2,0.0385,0.0645,0.4681,0.8462,0.6027

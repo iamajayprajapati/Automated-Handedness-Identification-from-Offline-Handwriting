@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handwriting Handedness Identifier</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --left-color: #0284c7;
+      --right-color: #d97706;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card h2 { margin-top: 0; font-size: 1.15rem; margin-bottom: 14px; }
+    .drop-zone {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .drop-zone.dragover { border-color: var(--primary); background: #eff6ff; }
+    .drop-zone input { display: none; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      margin-top: 6px;
+      background: #fff;
+    }
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 16px 0;
+    }
+    .result-box { display: none; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .badge.left { background: var(--left-color); }
+    .badge.right { background: var(--right-color); }
+    .bar-wrap {
+      margin: 14px 0;
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--left-color), var(--right-color));
+      transition: width 0.3s ease;
+    }
+    .prob-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .preview-img {
+      width: 100%;
+      max-height: 140px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      margin-top: 6px;
+    }
+    .preview-label { font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
+    .plots-section { margin-top: 26px; }
+    .plots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 540px) { .plots-grid { grid-template-columns: 1fr; } }
+    .plot-card img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .plot-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Handwriting Handedness Identification</h1>
+    <p>ResNet-18 CNN (512-D) + Writer-Balanced SVM (RBF) · English &amp; Hindi Handwriting</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <h2>1. Upload or Select Handwriting Image</h2>
+        <div id="dropZone" class="drop-zone">
+          <input type="file" id="fileInput" accept="image/*" />
+          <p style="margin:0; font-weight:600;">Drag &amp; drop a handwriting image here</p>
+          <p class="muted" style="margin:4px 0 0;">or click to browse (.jpg, .png)</p>
+          <button type="button" class="btn" id="browseBtn">Choose Image</button>
+        </div>
+
+        <div class="divider">— OR test a sample from Dataset/test —</div>
+
+        <label for="sampleSelect" class="muted">Select a test sample:</label>
+        <select id="sampleSelect">
+          <option value="">-- Choose a sample image --</option>
+          {% for s in samples %}
+          <option value="{{ s.rel_path }}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="button" class="btn btn-secondary" id="runSampleBtn">Predict Selected Sample</button>
+      </div>
+
+      <div class="card">
+        <h2>2. Prediction Result</h2>
+        <div id="placeholder" class="muted">
+          Upload an image or select a test sample to see the prediction, probability breakdown, and preprocessed view.
+        </div>
+        <div id="resultBox" class="result-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span id="predBadge" class="badge"></span>
+            <span id="trueLabelTag" class="muted"></span>
+          </div>
+
+          <div class="bar-wrap">
+            <div id="probBar" class="bar-fill" style="width:50%;"></div>
+          </div>
+          <div class="prob-labels">
+            <span id="leftProbText" style="color:var(--left-color);">Left: 0%</span>
+            <span id="rightProbText" style="color:var(--right-color);">Right: 0%</span>
+          </div>
+          <p id="metaInfo" class="muted" style="margin-top:8px;"></p>
+
+          <div class="preview-label">Original Image</div>
+          <img id="origPreview" class="preview-img" alt="Original preview" />
+          <div class="preview-label">Model Input (128×256 Resized)</div>
+          <img id="resizedPreview" class="preview-img" alt="Resized preview" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const browseBtn = document.getElementById("browseBtn");
+    const sampleSelect = document.getElementById("sampleSelect");
+    const runSampleBtn = document.getElementById("runSampleBtn");
+    const placeholder = document.getElementById("placeholder");
+    const resultBox = document.getElementById("resultBox");
+
+    browseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    dropZone.addEventListener("click", () => fileInput.click());
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) {
+        submitFile(e.dataTransfer.files[0]);
+      }
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) {
+        submitFile(fileInput.files[0]);
+      }
+    });
+    sampleSelect.addEventListener("change", () => {
+      if (sampleSelect.value) {
+        const fd = new FormData();
+        fd.append("sample_path", sampleSelect.value);
+        sendPrediction(fd);
+      }
+    });
+    runSampleBtn.addEventListener("click", () => {
+      const val = sampleSelect.value;
+      if (!val) return alert("Please select a sample first.");
+      const fd = new FormData();
+      fd.append("sample_path", val);
+      sendPrediction(fd);
+    });
+
+    function submitFile(file) {
+      const fd = new FormData();
+      fd.append("file", file);
+      sendPrediction(fd);
+    }
+
+    async function sendPrediction(formData) {
+      placeholder.style.display = "block";
+      placeholder.textContent = "Analyzing handwriting...";
+      resultBox.style.display = "none";
+
+      const resp = await fetch("/predict", { method: "POST", body: formData });
+      const data = await resp.json();
+      if (!resp.ok) {
+        placeholder.textContent = data.error || "Prediction failed.";
+        return;
+      }
+
+      placeholder.style.display = "none";
+      resultBox.style.display = "block";
+
+      const badge = document.getElementById("predBadge");
+      badge.textContent = data.display_label;
+      badge.className = "badge " + (data.prediction === "left_hand" ? "left" : "right");
+
+      const trueTag = document.getElementById("trueLabelTag");
+      if (data.true_label) {
+        const match = data.prediction === data.true_label;
+        trueTag.textContent = `Ground Truth: ${data.true_label} (${match ? "Correct" : "Misclassified"})`;
+        trueTag.style.color = match ? "#16a34a" : "#dc2626";
+        trueTag.style.fontWeight = "600";
+      } else {
+        trueTag.textContent = `File: ${data.source}`;
+        trueTag.style.color = "";
+        trueTag.style.fontWeight = "";
+      }
+
+      const pctRight = (data.prob_right * 100).toFixed(1);
+      const pctLeft = (data.prob_left * 100).toFixed(1);
+      document.getElementById("probBar").style.width = `${pctRight}%`;
+      document.getElementById("leftProbText").textContent = `Raw Left Score: ${pctLeft}%`;
+      document.getElementById("rightProbText").textContent = `Raw Right Score: ${pctRight}%`;
+      document.getElementById("metaInfo").textContent = `Decision rule: Right-Handed if score >= ${(data.threshold * 100).toFixed(0)}% (currently ${pctRight}% vs ${(data.threshold * 100).toFixed(0)}% threshold)`;
+
+      document.getElementById("origPreview").src = data.orig_preview;
+      document.getElementById("resizedPreview").src = data.resized_preview;
+    }
+  </script>
+</body>
+</html>

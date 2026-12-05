@@ -1,0 +1,5 @@
+model,train_time_s,val_acc,val_macro_f1,val_auc,test_acc,test_macro_f1,test_auc
+Voting (Hard),11.81,0.5286,0.3939,,0.4808,0.3247,
+Voting (Soft),11.29,0.5286,0.3939,0.6955,0.4808,0.3247,0.4749
+Stacking (LogReg),32.24,0.6429,0.5996,0.76,0.4615,0.3158,0.4941
+Stacking (RandomForest),30.23,0.6143,0.5676,0.742,0.4423,0.3336,0.4408

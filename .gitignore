@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+Dataset/train/
+Dataset/val/
+features/
+models/*
+!models/best_cnn_svm_writer_balanced.joblib

@@ -1,0 +1,5 @@
+feature_set,model,tuned_thresh,val_acc,val_left_rec,val_right_rec,val_auc,test_acc,test_macro_f1,test_left_prec,test_left_rec,test_right_prec,test_right_rec,test_auc
+CNN ResNet18 512D,Logistic Regression,0.8,0.4857,0.2,0.7714,0.5306,0.5577,0.5282,0.6154,0.3077,0.5385,0.8077,0.5207
+CNN ResNet18 512D,SVM (RBF),0.84,0.4714,0.1429,0.8,0.4522,0.75,0.7454,0.8421,0.6154,0.697,0.8846,0.7663
+CNN ResNet18 512D,Random Forest,0.68,0.5143,0.4,0.6286,0.5045,0.7115,0.7114,0.72,0.6923,0.7037,0.7308,0.7522
+CNN ResNet18 512D,XGBoost,0.71,0.5286,0.1143,0.9429,0.4751,0.7115,0.698,0.8667,0.5,0.6486,0.9231,0.7885
