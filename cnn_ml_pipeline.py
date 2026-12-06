@@ -19,7 +19,6 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
     roc_auc_score,
 )
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -177,12 +176,6 @@ def main() -> None:
             random_state=42,
             n_jobs=-1,
             eval_metric="logloss",
-        ),
-        "KNN (k=7)": Pipeline(
-            [
-                ("scaler", StandardScaler()),
-                ("clf", KNeighborsClassifier(n_neighbors=7, n_jobs=-1)),
-            ]
         ),
     }
 

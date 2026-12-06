@@ -25,7 +25,6 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -90,15 +89,6 @@ def build_base_estimators() -> list[tuple[str, object]]:
                 eval_metric="logloss",
             ),
         ),
-        (
-            "knn",
-            Pipeline(
-                [
-                    ("scaler", StandardScaler()),
-                    ("clf", KNeighborsClassifier(n_neighbors=7, n_jobs=-1)),
-                ]
-            ),
-        ),
     ]
 
 
@@ -146,7 +136,7 @@ def make_plots(
     comp = pd.concat([hc, cnn, hyb], ignore_index=True)
 
     fig, axes = plt.subplots(1, 2, figsize=(13, 5))
-    models_order = ["Random Forest", "XGBoost", "KNN (k=7)", "Logistic Regression", "SVM (RBF)"]
+    models_order = ["Random Forest", "XGBoost", "Logistic Regression", "SVM (RBF)"]
     sets = ["Handcrafted (397-D)", "CNN ResNet-18 (512-D)", "Hybrid (909-D)"]
     x = np.arange(len(models_order))
     width = 0.25
@@ -225,7 +215,6 @@ def main() -> None:
         "svm": "SVM (RBF)",
         "rf": "Random Forest",
         "xgb": "XGBoost",
-        "knn": "KNN (k=7)",
     }
     named_models = {name_map[k]: v for k, v in models.items()}
     named_models["Voting (Soft)"] = VotingClassifier(

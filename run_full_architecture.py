@@ -10,12 +10,12 @@ matching the 3-branch architecture:
 
 2. Classification:
    A. Conventional Machine Learning (Handcrafted 397-D features):
-      SVM, K-NN, Decision Tree, Random Forest, XGBoost, AdaBoost
+      SVM, Decision Tree, Random Forest, XGBoost, AdaBoost
    B. Deep Learning:
       5-Layer CNN (end-to-end), VGG16, ResNet34, ResNet50
    C. Hybrid Classification:
       Feature Extraction (Trained 5-Layer CNN, 128-D) ->
-      Classifiers (SVM, K-NN, Decision Tree, Random Forest, XGBoost, AdaBoost) +
+      Classifiers (SVM, Decision Tree, Random Forest, XGBoost, AdaBoost) +
       Ensemble Methods (Soft Voting, Stacking)
 """
 
@@ -44,7 +44,6 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
     roc_auc_score,
 )
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -150,12 +149,6 @@ def build_ml_classifiers() -> dict[str, object]:
             [
                 ("scaler", StandardScaler()),
                 ("clf", SVC(kernel="rbf", probability=True, random_state=42)),
-            ]
-        ),
-        "K-NN": Pipeline(
-            [
-                ("scaler", StandardScaler()),
-                ("clf", KNeighborsClassifier(n_neighbors=7, n_jobs=-1)),
             ]
         ),
         "Decision Tree": DecisionTreeClassifier(max_depth=12, random_state=42),

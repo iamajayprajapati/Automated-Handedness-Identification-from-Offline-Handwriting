@@ -1,6 +1,6 @@
 """
 Train and evaluate ensemble learning models combining the 5 base classifiers
-(Logistic Regression, SVM-RBF, Random Forest, XGBoost, KNN).
+(Logistic Regression, SVM-RBF, Random Forest, XGBoost).
 
 Ensembles:
   1. Hard Voting Classifier
@@ -28,7 +28,6 @@ from sklearn.metrics import (
     precision_recall_fscore_support,
     roc_auc_score,
 )
-from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -82,15 +81,6 @@ def build_base_estimators() -> list[tuple[str, object]]:
                 random_state=42,
                 n_jobs=-1,
                 eval_metric="logloss",
-            ),
-        ),
-        (
-            "knn",
-            Pipeline(
-                [
-                    ("scaler", StandardScaler()),
-                    ("clf", KNeighborsClassifier(n_neighbors=7, n_jobs=-1)),
-                ]
             ),
         ),
     ]
